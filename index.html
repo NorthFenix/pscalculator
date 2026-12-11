@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Торговая Комиссия Станции — Калькулятор Оценщика (Probably Stolen)</title>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +32,7 @@
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            background: url('Gemini_Generated_Image_qbmhq1qbmhq1qbmh_3.jpg') center/cover no-repeat fixed;
+            background: #1b2229 url('./assets/workbench.webp') center/cover no-repeat fixed;
             color: var(--ink-dark);
             font-family: 'PT Serif', Georgia, serif;
             overflow-x: hidden;
@@ -723,7 +724,7 @@
 
         function resetCustomBg() {
             // Возвращаем стандартный фон
-            document.body.style.backgroundImage = `url('Gemini_Generated_Image_qbmhq1qbmhq1qbmh_3.jpg')`;
+            document.body.style.removeProperty('background-image');
             document.getElementById('resetBgBtn').classList.add('hidden');
             document.getElementById('bgFileInput').value = '';
         }
