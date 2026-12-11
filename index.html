@@ -1951,6 +1951,8 @@
 
         function setRibwichBatch(batchVal) {
             ribwichState.batch = batchVal;
+            if (batchVal !== 'batch1') ribwichState.date01425 = false;
+            if (batchVal !== 'batch2') ribwichState.date12438 = false;
             playTerminalSound(batchVal === 'fake' ? 'stamp' : 'check');
             renderAll();
         }
@@ -2098,10 +2100,10 @@
                     lines.push({ label: '2. Дата производства: Неверная / Нет', delta: 0, isForgery: true });
                 }
 
-                if (ribwichState.date01425) {
+                if (ribwichState.batch === 'batch1' && ribwichState.date01425) {
                     lines.push({ label: '2. Особая дата: Первый месяц (01.425)', delta: 50 });
                 }
-                if (ribwichState.date12438) {
+                if (ribwichState.batch === 'batch2' && ribwichState.date12438) {
                     lines.push({ label: '2. Особая дата: Последний месяц (12.438)', delta: 50 });
                 }
 
